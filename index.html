@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Navidad 2.0</title>
+<meta name="claude:search" content="Una carta de Navidad convertida en página web interactiva, de un hijo para su papá. Muestra un carro con gorro navideño y nieve, un pedido sencillo de apoyo para cambiar de carro y un botón juguetón de abrazo. Parecido a una tarjeta navideña digital o a una carta a Santa moderna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido y sencillo, de hijo a papá, sin pedir cifra.
+   IDEA: una carta a Santa hecha página.
+   PICTURE: un carro con gorro de Santa bajo la nieve, grande en la portada.
+   COLOUR and TYPE: verde pino profundo, rojo navideño, dorado de foquito; Rubik.
+   LAYOUT: portada y pedido corto. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#0b2219);--ink:light-dark(#14231c,#f4efe4);--pine:#0f3d2e;--pine2:#164f3c;--red:#c8102e;--gold:#f2c14e;--card:light-dark(#ffffff,#123426);--mut:light-dark(#4d5e55,#b9c7bf);--line:light-dark(#e3dccd,#24503e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn:focus-visible,.tier:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 70% 20%,#1d6a50 0,var(--pine) 55%,#082419 100%);color:#f7f1e3;position:relative;overflow:hidden;min-height:min(92vh,760px);display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:2;width:100%}
+.hero small{display:block;font-size:19px;color:var(--gold);font-weight:500;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,5.6vw,60px);font-weight:800}
+.hero p{font-size:19px;max-width:30em;color:#d9e6de;margin:18px 0 26px}
+.hero .btn{background:var(--gold);color:#2a1d00}
+.car{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.car .body{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:460px;margin:0 auto}}
+</style>
+<header class="hero band">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <small>Querido papá (alias Santa):</small>
+      <h1>Este año no te hice carta. Te hice una página.</h1>
+      <a class="btn" href="#pedido" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:24px">Ver mi pedido ↓</a>
+    </div>
+    <div class="pic">
+      <svg class="car" viewBox="0 0 520 330" role="img" aria-label="Un carro con gorro de Santa sobre la nieve">
+        <ellipse cx="260" cy="300" rx="230" ry="22" fill="#0a2a1e" opacity=".55"/>
+        <path d="M0 296 Q130 270 260 288 T520 284 V330 H0Z" fill="#f4f7f5"/>
+        <g class="body">
+          <path d="M70 230 Q70 196 104 190 L160 184 Q196 132 250 126 L330 124 Q372 126 404 178 L446 186 Q478 194 478 228 V250 Q478 262 466 262 H82 Q70 262 70 250Z" fill="#c8102e"/>
+          <path d="M70 232 H478 V250 Q478 262 466 262 H82 Q70 262 70 250Z" fill="#8f0b21"/>
+          <path d="M176 184 Q206 144 250 140 H290 V184Z" fill="#cfe9f2"/>
+          <path d="M302 140 H330 Q362 142 386 184 H302Z" fill="#b6dcea"/>
+          <path d="M104 196 L160 190" stroke="#ff6b7d" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <rect x="452" y="200" width="22" height="14" rx="5" fill="#ffe7a3"/>
+          <rect x="74" y="202" width="16" height="12" rx="4" fill="#ffb3a1"/>
+          <rect x="250" y="200" width="22" height="5" rx="2.5" fill="#7a0a1c"/>
+          <!-- gorro de Santa -->
+          <path d="M222 130 Q262 46 352 64 Q326 84 318 126Z" fill="#c8102e" stroke="#8f0b21" stroke-width="3"/>
+          <rect x="208" y="116" width="124" height="22" rx="11" fill="#fff"/>
+          <circle cx="356" cy="64" r="15" fill="#fff"/>
+        </g>
+        <g fill="#1b1b1b"><circle cx="150" cy="262" r="34"/><circle cx="398" cy="262" r="34"/></g>
+        <g fill="#c9ccd0"><circle cx="150" cy="262" r="15"/><circle cx="398" cy="262" r="15"/></g>
+        <g font-family="Rubik" font-weight="800" font-size="20" fill="#f2c14e"><text x="420" y="120">?</text><text x="446" y="96" font-size="15">!</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+html{scroll-behavior:smooth}
+#pedido{min-height:100vh;display:grid;align-items:center;position:relative;overflow:hidden;color:#fff;
+ background:radial-gradient(90% 70% at 50% 40%,#e5243f 0,#c8102e 45%,#7d0a1d 100%)}
+#pedido::before,#pedido::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.25}
+#pedido::before{width:360px;height:360px;left:-120px;bottom:-140px;background:var(--gold)}
+#pedido::after{width:280px;height:280px;right:-90px;top:-60px;background:#1d6a50;opacity:.45}
+.lights{position:absolute;top:0;left:0;width:100%;height:70px}
+.lights circle{animation:blink 1.4s infinite alternate}
+.lights circle:nth-child(3n){animation-delay:.5s}.lights circle:nth-child(3n+1){animation-delay:1s}
+@keyframes blink{to{opacity:.35}}
+.ask{max-width:720px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.ask small{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;font-weight:500;font-size:16px}
+.ask .big{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.05;text-wrap:balance;margin:22px 0 0;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.ask .big mark{background:none;color:var(--gold)}
+.tag{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:var(--gold);color:#2a1d00;border-radius:16px;padding:14px 22px;font-size:18px;font-weight:500;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transform:rotate(-2deg);text-align:left}
+.tag b{font-weight:800}
+.tag svg{flex:none;width:34px;height:34px}
+.hug{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#hugBtn{background:#fff;color:#c8102e;transition:transform .25s;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+#hugMsg{color:#ffe3e7;font-size:16px;min-height:1.5em}
+</style>
+<section class="band" id="pedido">
+  <svg class="lights" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q125 48 250 8 T500 8 T750 8 T1000 8" fill="none" stroke="#0b2219" stroke-width="3"/>
+    <g>
+      <circle cx="60" cy="26" r="9" fill="#f2c14e"/><circle cx="140" cy="34" r="9" fill="#5fd38d"/><circle cx="220" cy="18" r="9" fill="#fff"/>
+      <circle cx="310" cy="26" r="9" fill="#f2c14e"/><circle cx="390" cy="34" r="9" fill="#5fd38d"/><circle cx="470" cy="16" r="9" fill="#fff"/>
+      <circle cx="560" cy="26" r="9" fill="#f2c14e"/><circle cx="640" cy="34" r="9" fill="#5fd38d"/><circle cx="720" cy="18" r="9" fill="#fff"/>
+      <circle cx="810" cy="26" r="9" fill="#f2c14e"/><circle cx="890" cy="34" r="9" fill="#5fd38d"/><circle cx="970" cy="16" r="9" fill="#fff"/>
+    </g>
+  </svg>
+  <div class="ask">
+    <small>Lo que me gustaría esta Navidad</small>
+    <p class="big">Apoyo económico para cambiar a un <mark>mejor carro</mark>.</p>
+    <div class="tag">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="13" width="26" height="18" rx="3" fill="#c8102e"/><rect x="2" y="9" width="30" height="7" rx="2" fill="#e5243f"/><rect x="15" y="9" width="4" height="22" fill="#fff"/><path d="M17 9 Q10 1 7 6 Q6 10 17 9 Q24 1 27 6 Q28 10 17 9Z" fill="#fff"/></svg>
+      <span>No digo que tenga que ser una <b>Tacoma 2026</b>… pero si alcanza, tampoco me quejo.</span>
+    </div>
+    <div class="hug">
+      <button class="btn" id="hugBtn" type="button">Mejor nomás un abrazo</button>
+      <span id="hugMsg" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+document.querySelector('a[href="#pedido"]').addEventListener('click',e=>{e.preventDefault();document.getElementById('pedido').scrollIntoView({behavior:'smooth'})});
+// El botón del abrazo se hace el difícil un par de veces
+const hug=document.getElementById('hugBtn'),hm=document.getElementById('hugMsg');
+const lines=['Uy, se movió solo…','El botón dice que el carro no anda con abrazos.'];
+let tries=0;
+function dodge(e){
+  if(tries>=lines.length)return;
+  e.preventDefault();
+  hug.style.transform=`translateX(${tries%2?0:Math.min(160,window.innerWidth*.25)}px)`;
+  hm.textContent=lines[tries];tries++;
+}
+hug.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e)});
+hug.addEventListener('click',e=>{
+  if(tries<lines.length){dodge(e);return}
+  hug.style.transform='';
+  hm.textContent='Va, el abrazo sí va. Pero el carro nuevo sigue esperando.';
+});
+
+// Nieve
+const sn=document.getElementById('snow');
+sn.innerHTML=Array.from({length:40},()=>{const s=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s;opacity:${.4+Math.random()*.5}"></i>`}).join('');
+}
+</script>
+</body>
+</html>
